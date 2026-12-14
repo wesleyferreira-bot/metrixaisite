@@ -6,11 +6,12 @@ Site estático, sem build no servidor. Publicado na VPS Hostinger (nginx) a part
 
 | Endereço | Arquivo | Papel |
 |---|---|---|
-| `/` | `index.html` | Home: apresenta a Metrix e distribui para as três frentes |
-| `/sdr-ia/` | `sdr-ia/index.html` | Atendimento & SDR com IA, com os 3 planos (destino das campanhas de SDR) |
-| `/departamento-de-ia/` | `departamento-de-ia/index.html` | Departamento de IA (4 camadas, calculadora, animação do núcleo) |
-| `/workshop-ia/` | `workshop-ia/index.html` | Workshop de IA de 27/10: lotes automáticos e checkout no Stripe |
+| `/` | `index.html` | Home: os 3 produtos (Atendimento com IA, Implementação de IA, Workshop), cases e provedores |
+| `/atendimento-ia/` | `atendimento-ia/index.html` | Atendimento com IA: 3 modelos (qualifica, agenda, vende), custo da IA, cases |
+| `/implementacao-ia/` | `implementacao-ia/index.html` | Implementação de IA: plataforma por área, marketing com IA, prazo de 6 meses, pacotes |
+| `/workshop-ia/` | `workshop-ia/index.html` | Workshop de IA de 29 e 30/01/2027: inscrição pelo formulário/WhatsApp (sem Stripe por enquanto) |
 | `/workshop-ia/obrigado/` | `workshop-ia/obrigado/index.html` | Confirmação do pagamento (não indexada) |
+| `/sdr-ia/`, `/departamento-de-ia/`, `/academy/` | redirecionamentos | Endereços antigos levam para `/atendimento-ia/`, `/implementacao-ia/` e `/workshop-ia/` |
 | `/api-oficial/` | `api-oficial/index.html` | Página da campanha de Pesquisa sobre API oficial do WhatsApp |
 
 Ficam **fora** deste repositório e continuam no diretório extra da VPS: `/cadastro/`, `privacidade.html`,

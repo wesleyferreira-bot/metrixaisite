@@ -11,22 +11,20 @@
     GTM_ID: "GTM-MBS9Z68W",            // contêiner "ai.metrixconsultoria.com" na conta Metrix AI
     PIXEL_ID: "",                      // ex.: "123456789012345" — preencher para ligar o Pixel da Meta
     API: "https://orxznqmpelrtciiqltfz.supabase.co/functions/v1/",
-    EVENTO_INICIO: "2026-10-27T09:00:00-03:00",
-    EVENTO_FIM: "2026-10-27T19:30:00-03:00",
+    EVENTO_INICIO: "2027-01-29T09:00:00-03:00",
+    EVENTO_FIM: "2027-01-30T18:00:00-03:00",
     LOTES: [
-      { lote: 1, nome: "1º lote", inicio: "2026-09-22T00:00:00-03:00", fim: "2026-10-04T00:00:00-03:00", centavos: 84900 },
-      { lote: 2, nome: "2º lote", inicio: "2026-10-04T00:00:00-03:00", fim: "2026-10-16T00:00:00-03:00", centavos: 94900 },
-      { lote: 3, nome: "3º lote", inicio: "2026-10-16T00:00:00-03:00", fim: "2026-10-27T00:00:00-03:00", centavos: 124800 }
+      { lote: 1, nome: "Inscrições abertas", inicio: "2026-12-14T00:00:00-03:00", fim: "2027-01-29T00:00:00-03:00", centavos: 299999 }
     ],
     ADICIONAL: 28900,
     ASSUNTOS: {
-      sdr_ia:          { ico: "💬", rotulo: "Atendimento e SDR com IA", desc: "IA que atende, qualifica e agenda", msg: "Olá! Vim pelo site da Metrix AI e quero conhecer o SDR com IA." },
-      departamento_ia: { ico: "🧠", rotulo: "Departamento de IA", desc: "Dados, IAs, automações e relatórios", msg: "Olá! Vim pelo site da Metrix AI e quero saber sobre o Departamento de IA." },
-      workshop:        { ico: "🎟️", rotulo: "Workshop de IA — 27/10", desc: "Inscrições, lotes e programação", msg: "Olá! Vim pelo site da Metrix AI e quero saber sobre o Workshop de IA de 27/10." },
+      sdr_ia:          { ico: "💬", rotulo: "Atendimento com IA", desc: "Agente que atende, agenda e vende", msg: "Olá! Vim pelo site da Metrix AI e quero conhecer o Atendimento com IA." },
+      departamento_ia: { ico: "🧠", rotulo: "Implementação de IA", desc: "Plataforma de IA por área da empresa", msg: "Olá! Vim pelo site da Metrix AI e quero saber sobre a Implementação de IA." },
+      workshop:        { ico: "🎟️", rotulo: "Workshop de IA — 29 e 30/01", desc: "Inscrições e programação", msg: "Olá! Vim pelo site da Metrix AI e quero saber sobre o Workshop de IA de 29 e 30/01." },
       academy:         { ico: "🎓", rotulo: "Metrix Academy", desc: "Cursos e formação em IA aplicada", msg: "Olá! Vim pelo site da Metrix AI e quero saber sobre a Metrix Academy." },
       suporte:         { ico: "🛟", rotulo: "Já sou cliente — suporte", desc: "Ajuda com a plataforma ou o seu agente", msg: "Olá! Sou cliente da Metrix AI e preciso de suporte." }
     },
-    ORDEM: ["sdr_ia", "departamento_ia", "academy", "suporte"]
+    ORDEM: ["sdr_ia", "departamento_ia", "workshop", "suporte"]
   };
   window.MX_CFG = CFG;
 
@@ -164,16 +162,16 @@
     var href = PAGE === "workshop" ? "#ingressos" : "/workshop-ia/#ingressos";
     el.innerHTML =
       '<div class="mx-topbar__in">' +
-      '<span class="mx-topbar__tag">Workshop de IA · 27/10</span>' +
-      '<span class="mx-topbar__txt"><span class="mx-topbar__long">Presencial em São Caetano do Sul · </span><strong>' + l.nome + ':</strong> ' +
-      '<span class="mx-topbar__price">' + brl(l.centavos) + '</span> <span class="mx-topbar__long">para 2 pessoas</span><span class="mx-topbar__short">(2 pessoas)</span></span>' +
+      '<span class="mx-topbar__tag">Workshop de IA · 29 e 30/01</span>' +
+      '<span class="mx-topbar__txt"><span class="mx-topbar__long">Presencial em São Caetano do Sul · 80 vagas · </span>' +
+      '<span class="mx-topbar__price">' + brl(l.centavos) + '</span></span>' +
       '<span class="mx-topbar__count" data-mx-short-count></span>' +
       '<a class="mx-topbar__cta" href="' + href + '" data-mx-evt="testeira">Garantir vaga →</a></div>';
     el.hidden = false;
     var c = el.querySelector("[data-mx-short-count]");
     function tick() {
       var f = falta(Date.parse(l.fim) - agora());
-      c.textContent = proximoDe(l) ? "o preço sobe em " + f.d + "d " + pad(f.h) + "h " + pad(f.m) + "min" : "últimos dias: " + f.d + "d " + pad(f.h) + "h";
+      c.textContent = proximoDe(l) ? "o preço sobe em " + f.d + "d " + pad(f.h) + "h " + pad(f.m) + "min" : (f.d > 7 ? "faltam " + f.d + " dias" : "últimos dias: " + f.d + "d " + pad(f.h) + "h");
     }
     tick(); setInterval(tick, 30000);
     el.querySelector("[data-mx-evt]").addEventListener("click", function () { track("clique_testeira", { lote: l.lote }); });
@@ -512,8 +510,8 @@
   /* ------------------------------------------------------------------ obrigado */
   function ics() {
     var linhas = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Metrix AI//Workshop//PT-BR", "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "BEGIN:VEVENT",
-      "UID:workshop-ia-20261027@ai.metrixconsultoria.com", "DTSTAMP:" + new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, ""),
-      "DTSTART:20261027T120000Z", "DTEND:20261027T223000Z", "SUMMARY:Workshop de IA para Empresários — Metrix",
+      "UID:workshop-ia-20270129@ai.metrixconsultoria.com", "DTSTAMP:" + new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, ""),
+      "DTSTART:20270129T120000Z", "DTEND:20270130T210000Z", "SUMMARY:Workshop de IA — Metrix",
       "LOCATION:Alameda Terracota — Cerâmica\\, São Caetano do Sul/SP",
       "DESCRIPTION:Credenciamento e coffee break às 9h. Início às 9h30. Endereço completo e orientações de chegada enviados pelo WhatsApp.",
       "URL:https://ai.metrixconsultoria.com/workshop-ia/", "END:VEVENT", "END:VCALENDAR"];
@@ -528,7 +526,7 @@
     if (cal) cal.addEventListener("click", function (e) {
       e.preventDefault();
       var blob = new Blob([ics()], { type: "text/calendar;charset=utf-8" });
-      var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "workshop-ia-metrix-27-10.ics";
+      var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "workshop-ia-metrix-29-30-01.ics";
       document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
     });
     if (!/^cs_(test|live)_[A-Za-z0-9]+$/.test(sid)) { mostra("erro"); return; }
