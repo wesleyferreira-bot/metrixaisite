@@ -2,59 +2,108 @@
 
   <section class="hero hero--home">
     <div class="hero__copy reveal">
-      <span class="eyebrow">Metrix AI · inteligência artificial para empresas</span>
-      <h1 class="hero__title">Colocamos a IA para trabalhar <span class="grad">dentro da sua empresa.</span></h1>
-      <p class="hero__sub">A Metrix faz três coisas: <strong>cria o agente de IA que atende e vende pelo WhatsApp</strong>, <strong>implementa IA nas áreas da empresa</strong> com uma plataforma conectada a tudo e <strong>ensina o seu time</strong> a fazer o mesmo.</p>
-      <ul class="mx-hero-index" aria-label="Os três produtos da Metrix">
-        <li><a href="#produto-atendimento"><span>1</span>Atendimento com IA</a></li>
-        <li><a href="#produto-implementacao"><span>2</span>Implementação de IA</a></li>
-        <li><a href="#produto-workshop"><span>3</span>Workshop de IA</a></li>
+      <ul class="mx-arc" aria-hidden="true">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#22A35A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9 10.5c.5 2 2 3.5 4 4"/></svg><span>WhatsApp</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#D6336C" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".8" fill="#D6336C"/></svg><span>Instagram</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>Ligação</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#6D3AED" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg><span>IA</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#0E1730" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 16v-4M12 16V8M16 16v-6"/></svg><span>Dashboard</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#EA7A1A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Agenda</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#0E9F8E" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><path d="M16 7h5M16 11h5M17 15h4"/></svg><span>CRM</span></li>
       </ul>
+      <span class="mx-badge"><i>✦</i>Inteligência artificial que trabalha na sua empresa</span>
+      <h1 class="hero__title">A sua empresa atende, vende e decide melhor. <span class="grad">A Metrix coloca a IA para fazer.</span></h1>
+      <p class="hero__sub">Três formas de começar: um <strong>agente que atende no WhatsApp</strong>, uma <strong>plataforma de IA para a empresa</strong> ou o <strong>workshop</strong> para o seu time aprender a fazer.</p>
+      <div class="hero__cta">
+        <a class="btn btn--primary btn--lg" href="#produtos" data-mx-evt="home-hero-produtos">Conhecer os 3 produtos <span aria-hidden="true">↓</span></a>
+        <a class="btn btn--ghost btn--lg" href="#contato" data-mx-wa="sdr_ia" data-mx-origem="home-hero">Falar com a Metrix</a>
+      </div>
     </div>
   </section>
 
   <section class="section mx-products" id="produtos" aria-label="Produtos">
-    <article class="mx-prod mx-prod--a reveal" id="produto-atendimento">
-      <div class="mx-prod__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14h4"/></svg></div>
-      <span class="mx-prod__num">Produto 1</span>
-      <h2 class="mx-prod__name">Atendimento com IA</h2>
-      <p class="mx-prod__what">Um agente de IA que atende os seus clientes no WhatsApp, no Instagram e por ligação, 24 horas.</p>
-      <ul class="mx-prod__list">
-        <li>Responde em segundos e qualifica o cliente</li>
-        <li>Agenda a reunião sozinho na agenda do time</li>
-        <li>Pode fechar a venda: proposta, contrato e link de pagamento</li>
-      </ul>
-      <div class="mx-prod__price"><small>a partir de</small><b>R$ 5.500</b><span>em até 12x no cartão</span></div>
-      <a class="btn btn--primary mx-prod__cta" href="/atendimento-ia/" data-mx-evt="home-prod-atendimento">Ver mais <span aria-hidden="true">→</span></a>
+    <article class="mx-prod reveal" id="produto-atendimento">
+      <div class="mx-ill" aria-hidden="true">
+        <div class="b b--in">Oi! Quanto custa para a minha empresa?</div>
+        <div class="b b--out">Te explico já! Quantas pessoas vão usar? Te mando a proposta agora.</div>
+        <span class="ok">✓ Reunião marcada · proposta enviada</span>
+        <span class="mx-ill__tag">Tela ilustrativa</span>
+      </div>
+      <div class="mx-prod__body">
+        <span class="mx-prod__num">Produto 1</span>
+        <h2 class="mx-prod__name">Atendimento com IA</h2>
+        <p class="mx-prod__what">Um agente de IA que atende os seus clientes no WhatsApp, no Instagram e por ligação, 24 horas.</p>
+        <ul class="mx-prod__list">
+          <li>Responde em segundos e qualifica</li>
+          <li>Agenda a reunião sozinho</li>
+          <li>Pode fechar a venda, com contrato e pagamento</li>
+        </ul>
+        <div class="mx-prod__price"><small>a partir de</small><b>R$ 5.500</b><span>em até 12x</span></div>
+        <a class="btn btn--primary mx-prod__cta" href="/atendimento-ia/" data-mx-evt="home-prod-atendimento">Ver mais <span aria-hidden="true">→</span></a>
+      </div>
     </article>
 
-    <article class="mx-prod mx-prod--b reveal" id="produto-implementacao">
-      <div class="mx-prod__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 16v-4M12 16V8M17 16v-6"/></svg></div>
-      <span class="mx-prod__num">Produto 2</span>
-      <h2 class="mx-prod__name">Implementação de IA</h2>
-      <p class="mx-prod__what">Uma plataforma de IA feita para a sua empresa, conectada aos seus sistemas, com dashboards e automações.</p>
-      <ul class="mx-prod__list">
-        <li>Vendas, financeiro, estoque, produção ou marketing</li>
-        <li>A IA analisa, encontra problemas e cria alertas</li>
-        <li>Entregue e funcionando sozinha em até 6 meses</li>
-      </ul>
-      <div class="mx-prod__price"><small>a partir de</small><b>R$ 18.500</b><span>por área, em até 12x</span></div>
-      <a class="btn btn--primary mx-prod__cta" href="/implementacao-ia/" data-mx-evt="home-prod-implementacao">Ver mais <span aria-hidden="true">→</span></a>
+    <article class="mx-prod reveal" id="produto-implementacao">
+      <div class="mx-ill" aria-hidden="true">
+        <div class="dash">
+          <div class="kpi"><small>Vendas do mês</small><b>R$ 412 mil</b></div>
+          <div class="kpi"><small>Custo por lead</small><b>R$ 18,40</b></div>
+          <div class="bars"><i style="height:40%"></i><i style="height:55%"></i><i style="height:48%"></i><i style="height:70%"></i><i style="height:92%"></i><i style="height:66%"></i></div>
+        </div>
+        <div class="alert">⚠ 3 pedidos parados no estoque. Avisei a logística.</div>
+        <span class="mx-ill__tag">Tela ilustrativa</span>
+      </div>
+      <div class="mx-prod__body">
+        <span class="mx-prod__num">Produto 2</span>
+        <h2 class="mx-prod__name">Implementação de IA</h2>
+        <p class="mx-prod__what">Uma plataforma de IA feita para a sua empresa, conectada aos seus sistemas.</p>
+        <ul class="mx-prod__list">
+          <li>Dashboards de vendas, financeiro, estoque ou marketing</li>
+          <li>A IA encontra problemas e cria alertas</li>
+          <li>Pronta e autônoma em até 6 meses</li>
+        </ul>
+        <div class="mx-prod__price"><small>a partir de</small><b>R$ 18.500</b><span>por área, em até 12x</span></div>
+        <a class="btn btn--primary mx-prod__cta" href="/implementacao-ia/" data-mx-evt="home-prod-implementacao">Ver mais <span aria-hidden="true">→</span></a>
+      </div>
     </article>
 
-    <article class="mx-prod mx-prod--c reveal" id="produto-workshop">
-      <div class="mx-prod__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg></div>
-      <span class="mx-prod__num">Produto 3</span>
-      <h2 class="mx-prod__name">Workshop de IA</h2>
-      <p class="mx-prod__what">Dois dias presenciais para aprender a fazer o que a Metrix faz para as empresas.</p>
-      <ul class="mx-prod__list">
-        <li>29 e 30 de janeiro, sexta e sábado</li>
-        <li>Agente de atendimento, dashboards, automação e marketing com IA</li>
-        <li>Prática do começo ao fim, só 80 vagas</li>
-      </ul>
-      <div class="mx-prod__price"><small>inscrição</small><b>R$ 2.999,99</b><span>por pessoa</span></div>
-      <a class="btn btn--primary mx-prod__cta" href="/workshop-ia/" data-mx-evt="home-prod-workshop">Ver mais <span aria-hidden="true">→</span></a>
+    <article class="mx-prod reveal" id="produto-workshop">
+      <div class="mx-ill" aria-hidden="true">
+        <div class="cal"><b>Janeiro 2027</b><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span class="on"></span><span class="on"></span></div>
+        <div class="seat">Sexta 29 e sábado 30 · 80 vagas · presencial</div>
+        <span class="mx-ill__tag">Tela ilustrativa</span>
+      </div>
+      <div class="mx-prod__body">
+        <span class="mx-prod__num">Produto 3</span>
+        <h2 class="mx-prod__name">Workshop de IA</h2>
+        <p class="mx-prod__what">Dois dias presenciais para aprender a fazer o que a Metrix faz para as empresas.</p>
+        <ul class="mx-prod__list">
+          <li>29 e 30 de janeiro, sexta e sábado</li>
+          <li>Atendimento, dashboards, automação e marketing com IA</li>
+          <li>Prática do começo ao fim, só 80 vagas</li>
+        </ul>
+        <div class="mx-prod__price"><small>inscrição</small><b>R$ 2.999,99</b><span>por pessoa</span></div>
+        <a class="btn btn--primary mx-prod__cta" href="/workshop-ia/" data-mx-evt="home-prod-workshop">Ver mais <span aria-hidden="true">→</span></a>
+      </div>
     </article>
+  </section>
+
+  <section class="section" id="ecossistema">
+    <div class="section__head reveal" style="text-align:left;margin-left:0">
+      <span class="eyebrow">Como funciona</span>
+      <h2 class="section__title">Da sua empresa ao resultado, tudo conectado</h2>
+      <p class="section__lead">A Metrix junta as informações do seu negócio num só lugar, ensina a IA e coloca ela para trabalhar.</p>
+    </div>
+    <div class="mx-eco reveal" aria-label="Como a Metrix trabalha">
+      <div class="mx-eco__step"><div class="mx-eco__ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6"/></svg></div><b>Seu negócio</b><small>dados, processos e clientes</small></div>
+      <div class="mx-eco__arrow">→</div>
+      <div class="mx-eco__box"><small class="t">Conexões</small><div class="mx-eco__chips"><span>WhatsApp</span><span>Instagram</span><span>CRM</span><span>ERP</span><span>Planilhas</span><span>Google</span><span>Meta</span><span>Telefone</span></div></div>
+      <div class="mx-eco__arrow">→</div>
+      <div class="mx-eco__step"><div class="mx-eco__core">Metrix</div><b>O cérebro</b><small>a IA aprende o seu negócio</small></div>
+      <div class="mx-eco__arrow">→</div>
+      <div class="mx-eco__out"><span>Atende e vende</span><span>Analisa e avisa</span><span>Automatiza o repetitivo</span><span>Ensina o seu time</span></div>
+      <p class="mx-eco__loop">↻ MELHORIA CONTÍNUA</p>
+    </div>
   </section>
 
   <section class="section section--alt" id="como">

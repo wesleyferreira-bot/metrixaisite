@@ -20,7 +20,7 @@ INTERESSES = [("sdr_ia", "Atendimento com IA (WhatsApp, Instagram e ligação)")
 ESTIMATIVA_NOTA = ("Estimativas da Metrix com base em referências de mercado (custo médio de um atendente com encargos e "
                    "parâmetros comuns de mídia e operação). Não são resultados auditados; os números do cliente estão indicados como tal.")
 
-def cases(titulo="Cases reais. Nomes preservados, números de verdade."):
+def cases(titulo="Cases reais, números de verdade."):
     return f'''  <section class="section" id="cases">
     <div class="section__head reveal">
       <span class="eyebrow">Cases</span>
