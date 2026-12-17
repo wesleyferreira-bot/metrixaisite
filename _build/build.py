@@ -20,6 +20,49 @@ INTERESSES = [("sdr_ia", "Atendimento com IA (WhatsApp, Instagram e ligação)")
 ESTIMATIVA_NOTA = ("Estimativas da Metrix com base em referências de mercado (custo médio de um atendente com encargos e "
                    "parâmetros comuns de mídia e operação). Não são resultados auditados; os números do cliente estão indicados como tal.")
 
+def _logo(n, alt):
+    return f'<img src="/assets/brands/{n}.svg" alt="{alt}" width="22" height="22">'
+
+PHONE_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>'
+CRM_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="#0E9F8E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><path d="M16 7h5M16 11h5M17 15h4"/></svg>'
+ERP_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="#6D3AED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M8 13h3M8 16h6"/></svg>'
+
+FONTES = [(_logo("whatsapp","WhatsApp"),"WhatsApp"),(_logo("instagram","Instagram"),"Instagram"),(PHONE_SVG,"Telefone"),
+          (CRM_SVG,"CRM"),(ERP_SVG,"ERP"),(_logo("googlesheets","Planilhas"),"Planilhas"),
+          (_logo("googlecalendar","Agenda"),"Agenda"),(_logo("meta","Meta Ads"),"Meta Ads"),(_logo("google","Google"),"Google")]
+IAS = [("claude","Claude","Anthropic"),("openai","ChatGPT","OpenAI"),("gemini","Gemini","Google"),("grok","Grok","xAI"),("deepseek","DeepSeek","DeepSeek")]
+
+HUB_OUT = {
+  "home": ["Atende e vende 24 horas","Dashboards e alertas","Rotinas no automático","Time que sabe usar IA"],
+  "at":   ["Responde em segundos","Qualifica e agenda","Proposta, contrato e pagamento","CRM atualizado sozinho"],
+  "impl": ["Dashboard com IA","Alerta antes do prejuízo","Rotinas no automático","Custo por canal e por venda"],
+  "ws":   ["Agente no WhatsApp","Dashboard com IA","Automações","Criativos e anúncios com IA"],
+}
+HUB_TIT = {
+  "home": ("Como funciona","Sua empresa e as melhores IAs, conectadas na Metrix"),
+  "at":   ("Como funciona","Seus canais e as IAs, conectados num agente só"),
+  "impl": ("Como funciona","Tudo da sua empresa conectado num centro com IA"),
+  "ws":   ("O que você aprende a montar","O mesmo centro de IA que a Metrix monta para as empresas"),
+}
+
+def hub(v):
+    eb, tit = HUB_TIT[v]
+    fontes = "".join(f'<li>{ic}<span>{n}</span></li>' for ic, n in FONTES)
+    ias = "".join(f'<li><img src="/assets/brands/{f}.svg" alt="" width="22" height="22"><span>{n}</span></li>' for f, n, _ in IAS)
+    outs = "".join(f'<li><i aria-hidden="true">✓</i>{o}</li>' for o in HUB_OUT[v])
+    return f'''  <section class="section" id="como-conecta">
+    <div class="section__head reveal">
+      <span class="eyebrow">{eb}</span>
+      <h2 class="section__title">{tit}</h2>
+    </div>
+    <div class="mx-hub reveal" aria-label="Sua empresa e as IAs conectadas na Metrix, gerando a sua operação com IA">
+      <div class="mx-hub__side mx-hub__side--l"><small>Sua empresa</small><ul>{fontes}</ul></div>
+      <div class="mx-hub__core"><div class="mx-hub__orb"><img src="/assets/logo.svg" alt="Metrix" width="46" height="48"></div><b>Metrix</b><span>o cérebro do seu negócio</span></div>
+      <div class="mx-hub__side mx-hub__side--r"><small>IAs conectadas</small><ul>{ias}</ul></div>
+      <div class="mx-hub__base"><small>Sua operação com IA</small><ul>{outs}</ul><p>Mais rápida, mais barata e com mais performance.</p></div>
+    </div>
+  </section>'''
+
 def cases(titulo="Cases reais, números de verdade."):
     return f'''  <section class="section" id="cases">
     <div class="section__head reveal">
@@ -28,47 +71,39 @@ def cases(titulo="Cases reais, números de verdade."):
       <p class="section__lead">Operações que rodam hoje com a Metrix. Por confidencialidade, não divulgamos o nome das empresas.</p>
     </div>
 
-    <article class="mx-case mx-case--big reveal">
-      <div class="mx-case__head"><span class="mx-case__tag">Varejo · Atendimento com IA no WhatsApp</span>
-        <h3>A IA substituiu uma operação de 35 pessoas</h3>
-        <p>O agente recebe o lead, atende, agenda a reunião e marca na agenda do time. Tudo no WhatsApp, 24 horas.</p></div>
-      <div class="mx-case__nums">
-        <div><b>20 mil</b><span>leads por mês</span></div>
-        <div><b>48%</b><span>agendam reunião</span></div>
-        <div><b>45%</b><span>de quem agenda comparece</span></div>
-        <div><b>60%</b><span>de quem comparece compra</span></div>
-      </div>
-      <div class="mx-case__est">
-        <div><small>Economia estimada</small><b>≈ R$ 1,6 milhão por ano</b><span>35 atendentes × custo médio de mercado de ~R$ 3.800/mês com encargos</span></div>
-        <div><small>Produtividade</small><b>≈ 9.600 reuniões e 2.600 vendas por mês</b><span>calculado com as taxas reais do cliente, sem fila e sem hora extra</span></div>
+    <article class="mx-case6 mx-case6--big reveal">
+      <figure class="mx-case6__img"><img src="/assets/img/varejo.jpg" alt="Loja de varejo" width="1000" height="600"><span class="mx-case6__tag">Varejo · Atendimento com IA</span></figure>
+      <div class="mx-case6__body">
+        <h3>A IA assumiu o atendimento de 35 pessoas</h3>
+        <div class="mx-case6__nums">
+          <div><b>20 mil</b><span>leads por mês</span></div>
+          <div><b>48%</b><span>agendam</span></div>
+          <div><b>45%</b><span>comparecem</span></div>
+          <div><b>60%</b><span>compram</span></div>
+        </div>
+        <div class="mx-case6__gain"><div><small>Economia estimada</small><b>R$ 1,6 mi/ano</b></div><div><small>Produtividade</small><b>2.600 vendas/mês</b></div></div>
       </div>
     </article>
 
-    <div class="mx-grid mx-grid--2" style="margin-top:18px">
-      <article class="mx-case reveal">
-        <span class="mx-case__tag">Rede de lojas · Implementação de IA</span>
-        <h3>Do anúncio ao estoque em uma plataforma só</h3>
-        <p>A IA analisa todos os investimentos: de qual canal veio o lead, qual criativo e qual público geraram, quanto custa o lead e quanto custa a venda em cada canal. E junta a visão de marketing, financeiro, estoque, logística e operação, de ponta a ponta.</p>
-        <div class="mx-case__est">
-          <div><small>Economia estimada</small><b>10% a 20% da verba de mídia</b><span>realocada de canais com lead caro que não vira venda</span></div>
-          <div><small>Produtividade</small><b>30+ horas por semana</b><span>de relatórios manuais de marketing, financeiro e estoque eliminadas</span></div>
-        </div>
+    <div class="mx-case6__grid">
+      <article class="mx-case6 reveal">
+        <figure class="mx-case6__img"><img src="/assets/img/lojas.jpg" alt="Rede de lojas" width="1000" height="600"><span class="mx-case6__tag">Rede de lojas · Implementação</span></figure>
+        <div class="mx-case6__body"><h3>Do anúncio ao estoque numa tela só</h3>
+          <ul class="mx-case6__list"><li>Custo do lead e da venda por canal, criativo e público</li><li>Marketing, financeiro, estoque e logística juntos</li></ul>
+          <div class="mx-case6__gain"><div><small>Verba realocada</small><b>10% a 20%</b></div><div><small>Relatórios a menos</small><b>30h/semana</b></div></div></div>
       </article>
-      <article class="mx-case reveal">
-        <span class="mx-case__tag">Táxi · Voz + WhatsApp</span>
-        <h3>A IA atende a ligação e despacha a corrida</h3>
-        <p>Atende a ligação, gera a corrida, despacha para o motorista e manda o link para o cliente acompanhar. Depois segue no WhatsApp: se o cliente quiser cancelar ou precisar de ajuda, a IA resolve por lá. Integrado ao sistema de táxi, ao financeiro e ao WhatsApp.</p>
-        <div class="mx-case__est">
-          <div><small>Economia estimada</small><b>R$ 25 a 40 mil por mês</b><span>equivalente a 7 a 10 atendentes de central em turnos 24 horas</span></div>
-          <div><small>Produtividade</small><b>Várias ligações ao mesmo tempo</b><span>sem fila de espera, de madrugada e no fim de semana</span></div>
-        </div>
+      <article class="mx-case6 reveal">
+        <figure class="mx-case6__img mx-case6__img--ill mx-ill--taxi"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="26" width="44" height="18" rx="6" fill="#F5C542"/><path d="M18 26l5-9h18l5 9" fill="#F5C542"/><rect x="25" y="12" width="14" height="6" rx="2" fill="#fff"/><circle cx="20" cy="45" r="5" fill="#0B1029"/><circle cx="44" cy="45" r="5" fill="#0B1029"/><rect x="24" y="20" width="16" height="6" rx="1.5" fill="#BFD5FF"/></svg><span class="mx-case6__tag">Táxi · Voz + WhatsApp</span></figure>
+        <div class="mx-case6__body"><h3>A IA atende a ligação e despacha a corrida</h3>
+          <ul class="mx-case6__list"><li>Atende, gera a corrida e manda o link de acompanhamento</li><li>Cancelamento e ajuda pelo WhatsApp</li></ul>
+          <div class="mx-case6__gain"><div><small>Economia estimada</small><b>R$ 25 a 40 mil/mês</b></div><div><small>Fila de espera</small><b>zero, 24h</b></div></div></div>
       </article>
     </div>
 
-    <div class="mx-grid mx-grid--3" style="margin-top:18px">
-      <article class="mx-case mx-case--sm reveal"><span class="mx-case__tag">Clínica</span><h3>Anamnese gerada sozinha</h3><p>Sistema integrado de ponta a ponta, com o WhatsApp ligado às conversas da médica para gerar a anamnese e organizar o atendimento automaticamente.</p></article>
-      <article class="mx-case mx-case--sm reveal"><span class="mx-case__tag">Medicina do trabalho</span><h3>Atendimento e comunicação interna</h3><p>WhatsApp, sistema de gestão e CRM integrados para o atendimento e as mensagens internas entre a equipe.</p></article>
-      <article class="mx-case mx-case--sm reveal"><span class="mx-case__tag">Construtora</span><h3>Custo de obra mais rápido</h3><p>Fechamento e custos de cada obra dentro do sistema, de forma mais automática e rápida.</p></article>
+    <div class="mx-case6__grid mx-case6__grid--3">
+      <article class="mx-case6 mx-case6--sm reveal"><figure class="mx-case6__img mx-case6__img--ill mx-ill--clin"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="14" y="10" width="36" height="44" rx="6" fill="#fff"/><rect x="26" y="20" width="12" height="4" rx="2" fill="#E5484D"/><rect x="30" y="16" width="4" height="12" rx="2" fill="#E5484D"/><path d="M22 36h20M22 42h14" stroke="#9AA4C2" stroke-width="3" stroke-linecap="round"/></svg><span class="mx-case6__tag">Clínica</span></figure><div class="mx-case6__body"><h3>Anamnese gerada sozinha</h3><p>WhatsApp ligado ao sistema da clínica, de ponta a ponta.</p></div></article>
+      <article class="mx-case6 mx-case6--sm reveal"><figure class="mx-case6__img mx-case6__img--ill mx-ill--med"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 54s-18-10-18-24a10 10 0 0 1 18-6 10 10 0 0 1 18 6c0 14-18 24-18 24z" fill="#fff"/><path d="M20 32h7l3-6 4 12 3-6h7" stroke="#0E9F8E" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="mx-case6__tag">Medicina do trabalho</span></figure><div class="mx-case6__body"><h3>Atendimento e equipe integrados</h3><p>WhatsApp, gestão e CRM no mesmo fluxo.</p></div></article>
+      <article class="mx-case6 mx-case6--sm reveal"><figure class="mx-case6__img"><img src="/assets/img/construtora.jpg" alt="Obra de construtora" width="1000" height="600"><span class="mx-case6__tag">Construtora</span></figure><div class="mx-case6__body"><h3>Custo de obra mais rápido</h3><p>Fechamento e custos de cada obra no automático.</p></div></article>
     </div>
     <p class="mx-small mx-center reveal" style="margin-top:18px">{ESTIMATIVA_NOTA}</p>
   </section>'''
@@ -77,15 +112,9 @@ PROVEDORES = '''  <section class="section" id="provedores">
     <div class="section__head reveal">
       <span class="eyebrow">Provedores de IA</span>
       <h2 class="section__title">As IAs que utilizamos nos projetos</h2>
-      <p class="section__lead">A Metrix constrói o cérebro do seu negócio e conecta à IA que fizer mais sentido para cada tarefa. O consumo é contratado no nome da sua empresa.</p>
+      <p class="section__lead">Usamos a melhor IA para cada tarefa. O consumo é contratado no nome da sua empresa.</p>
     </div>
-    <div class="mx-integ mx-prov reveal">
-      <div class="mx-integ__item"><strong>Anthropic</strong><span>Claude</span></div>
-      <div class="mx-integ__item"><strong>OpenAI</strong><span>ChatGPT e GPT</span></div>
-      <div class="mx-integ__item"><strong>Google</strong><span>Gemini</span></div>
-      <div class="mx-integ__item"><strong>xAI</strong><span>Grok</span></div>
-      <div class="mx-integ__item"><strong>DeepSeek</strong><span>DeepSeek</span></div>
-    </div>
+    <ul class="mx-ias reveal">''' + "".join(f'<li><img src="/assets/brands/{f}.svg" alt="" width="40" height="40"><b>{n}</b><span>{c}</span></li>' for f, n, c in IAS) + '''</ul>
   </section>'''
 
 def contato(interesse, pagina, titulo, texto, volume=False):
@@ -207,6 +236,8 @@ def build():
         body = (B / "pages" / p["src"]).read_text()
         body = body.replace("{{CASES_BLOCK}}", cases() if p.get("cases") else "")
         body = body.replace("{{PROVEDORES_BLOCK}}", PROVEDORES)
+        for _v in HUB_OUT:
+            body = body.replace("{{HUB_%s}}" % _v.upper(), hub(_v))
         if p.get("contato"):
             body = body.replace("{{CONTATO_BLOCK}}", contato(*p["contato"]))
         else:
